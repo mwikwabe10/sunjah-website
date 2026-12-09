@@ -306,6 +306,32 @@ header{box-shadow:0 6px 24px rgba(13,32,51,.07)}
 @media(max-width:600px){.brand{font-size:17px}.brand span{white-space:normal}.menu{margin-left:auto}}
 @media(max-width:600px){.acts2{grid-template-columns:1fr}.sl{min-height:290px}.scene{height:300px}}
 @media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}
+
+/* photo category tiles */
+.cat i{position:relative;overflow:hidden}
+.cat i img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;border-radius:0;z-index:0;transition:transform .6s}
+.cat:hover i img{transform:scale(1.07)}
+.cat i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,32,51,.05) 30%,rgba(13,32,51,.82));z-index:1}
+.cat i::before{content:"";position:absolute;inset:7px;border-radius:999px 999px 2px 2px;border:1px solid rgba(242,195,92,.65);z-index:3;pointer-events:none}
+.cat i svg{position:absolute;z-index:2;left:50%;bottom:16px;transform:translateX(-50%);width:46px;height:46px;padding:11px;border-radius:50%;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.5);color:#f6d27a}
+/* reviews */
+#reviews{background:radial-gradient(700px 400px at 10% 0,rgba(242,169,29,.12),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(44,90,134,.14),transparent 60%),var(--stone)}
+#reviews .sum{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 0;color:var(--muted)}
+#reviews .big{font:400 44px/1 var(--serif);color:var(--ink)}.star{color:var(--sun);letter-spacing:2px;font-size:20px}
+.rvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:24px 0}
+.rv{background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:20px;box-shadow:0 10px 28px rgba(13,32,51,.09)}
+.rv p{margin:8px 0 12px}.rv b{font-size:15px}.rv small{color:var(--muted)}
+.rform{display:grid;gap:12px;max-width:560px;margin:0 auto;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:18px;padding:22px;box-shadow:0 14px 34px rgba(13,32,51,.1)}
+.rform h3{margin:0;font:400 26px/1.2 var(--serif)}.rform label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.rform input:not([type=radio]),.rform textarea{font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:46px}
+.rform .hp{position:absolute;left:-9999px}
+.stars{position:relative;display:inline-flex;flex-direction:row-reverse;justify-content:flex-end;width:max-content}
+.stars input{position:absolute;opacity:0;width:1px;height:1px}
+.stars label{font-size:36px;line-height:1;color:#cfc8b6;cursor:pointer;padding:2px 3px;font-weight:400}
+.stars input:checked~label,.stars label:hover,.stars label:hover~label{color:var(--sun)}
+.stars input:focus-visible+label{outline:2px solid var(--ink);border-radius:6px}
+#rmsg{margin:0;font-weight:600}
+.rbtns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
@@ -366,6 +392,17 @@ header{box-shadow:0 6px 24px rgba(13,32,51,.07)}
 <details><summary>Can you print our logo?</summary><p>Yes, on customised gift and promotional items. Tell us the item, quantity and send your logo on WhatsApp.</p></details>
 <details><summary>Do you repair seats?</summary><p>Yes, we do upholstery and refurbishment of seats. Send us photos and the number of seats.</p></details>
 </div></section>
+
+<section id="reviews" hidden><div class="wrap">
+<div class="head"><h2>What customers say</h2><div class="sum" id="rsum"></div></div>
+<div class="rvs" id="rvs"></div>
+<form id="rf" class="rform"><h3>Rate your experience</h3>
+<div class="stars" role="radiogroup" aria-label="Your rating"><input type="radio" name="r" id="s5" value="5" required><label for="s5" title="5 stars">&#9733;</label><input type="radio" name="r" id="s4" value="4"><label for="s4" title="4 stars">&#9733;</label><input type="radio" name="r" id="s3" value="3"><label for="s3" title="3 stars">&#9733;</label><input type="radio" name="r" id="s2" value="2"><label for="s2" title="2 stars">&#9733;</label><input type="radio" name="r" id="s1" value="1"><label for="s1" title="1 star">&#9733;</label></div>
+<label>Your name<input name="n" maxlength="60" autocomplete="name" required></label>
+<label>Your review<textarea name="c" maxlength="500" rows="3" required></textarea></label>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="rbtns"><button class="btn sun">Send review</button><a class="btn line" id="grev" hidden target="_blank" rel="noopener">Review us on Google</a></div>
+<p id="rmsg" role="status"></p></form></div></section>
 
 <section id="contact" class="dark"><div class="wrap">
 <div class="head"><h2>Talk to us</h2><p>Ask for a quotation, visit our office or send us a message.</p></div>
@@ -473,8 +510,11 @@ var ICONS=[
 '<path d="M10 44h44M14 44a18 18 0 0 1 36 0M32 26v-5M28 20h8M8 50h48"/>',
 '<path d="M10 26h44v9H10zM14 35h36v20H14zM32 26v29M32 26c-4-14-18-10-12-3q3 3 12 3zm0 0c4-14 18-10 12-3q-3 3-12 3z"/>',
 '<path d="M18 30V16a6 6 0 0 1 6-6h16a6 6 0 0 1 6 6v14M18 30a6 6 0 0 0-10 4v12h48V34a6 6 0 0 0-10-4v8H18zM13 46v8M51 46v8"/>'];
-$("#cats").innerHTML=CATEGORIES.map(function(c,i){var n=PRODUCTS.filter(function(p){return p[1]===i}).length;
-return '<button class="cat" data-c="'+i+'"><span><i><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[i]+'</svg></i></span><b>'+c[0]+'</b><small>'+n+(n>1?" products":" service")+'</small></button>'}).join("");
+var CATK=["shampoo","duvet","table","bottles","seat"];
+function catSrc(i){return IMG["cat"+i]||IMG[CATK[i]]}
+function drawCats(){$("#cats").innerHTML=CATEGORIES.map(function(c,i){var n=PRODUCTS.filter(function(p){return p[1]===i}).length;
+return '<button class="cat" data-c="'+i+'"><span><i><img alt="" src="'+catSrc(i)+'"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[i]+'</svg></i></span><b>'+c[0]+'</b><small>'+n+(n>1?" products":" service")+'</small></button>'}).join("")}
+drawCats();
 function chips(){$("#chips").innerHTML=[["All"]].concat(CATEGORIES).map(function(c,i){return '<button class="chip" data-c="'+(i-1)+'" aria-pressed="'+(cur===i-1)+'">'+c[0]+'</button>'}).join("")}
 function grid(){var list=PRODUCTS.map(function(p,i){return [p,i]}).filter(function(x){var p=x[0];return (cur<0||p[1]===cur)&&(!q||(p[0]+" "+p[2]+" "+CATEGORIES[p[1]][0]).toLowerCase().indexOf(q)>=0)});
 $("#rc").textContent=list.length?list.length+(list.length>1?" products":" product"):"Nothing matches. Try another word, or ask us on WhatsApp.";
@@ -525,19 +565,36 @@ $("#menu").onclick=function(){this.setAttribute("aria-expanded",$("#nav").classL
 $("#nav").onclick=function(){this.classList.remove("on");$("#menu").setAttribute("aria-expanded","false")};
 /* real photos: put files in a "photos" folder named like the product key, e.g. photos/shampoo.jpg */
 (function(){var CF=window.SUNJAH_CONFIG||{};
-if(CF.url&&CF.key){var U=CF.url.replace(/\/$/,"");fetch(U+"/rest/v1/photos?select=key,updated_at",{headers:{apikey:CF.key,Authorization:"Bearer "+CF.key}}).then(function(r){return r.json()}).then(function(rows){if(!rows.length)return;rows.forEach(function(r){IMG[r.key]=U+"/storage/v1/object/public/product-photos/"+r.key+".jpg?v="+encodeURIComponent(r.updated_at);if(REAL.indexOf(r.key)<0)REAL.push(r.key)});grid();drawRing()}).catch(function(){});return}
-var keys={};PRODUCTS.forEach(function(p){if(p[3])keys[p[3]]=1});
-Object.keys(keys).forEach(function(k){var im=new Image();im.onload=function(){IMG[k]="photos/"+k+".jpg?v="+(window.PHOTO_VERSION||1);if(REAL.indexOf(k)<0)REAL.push(k);grid();drawRing()};im.src="photos/"+k+".jpg"})})();
+if(CF.url&&CF.key){var U=CF.url.replace(/\/$/,"");fetch(U+"/rest/v1/photos?select=key,updated_at",{headers:{apikey:CF.key,Authorization:"Bearer "+CF.key}}).then(function(r){return r.json()}).then(function(rows){if(!rows.length)return;rows.forEach(function(r){IMG[r.key]=U+"/storage/v1/object/public/product-photos/"+r.key+".jpg?v="+encodeURIComponent(r.updated_at);if(REAL.indexOf(r.key)<0)REAL.push(r.key)});grid();drawRing();drawCats()}).catch(function(){});return}
+var keys={};PRODUCTS.forEach(function(p){if(p[3])keys[p[3]]=1});for(var ci=0;ci<5;ci++)keys["cat"+ci]=1;
+Object.keys(keys).forEach(function(k){var im=new Image();im.onload=function(){IMG[k]="photos/"+k+".jpg?v="+(window.PHOTO_VERSION||1);if(REAL.indexOf(k)<0)REAL.push(k);grid();drawRing();drawCats()};im.src="photos/"+k+".jpg"})})();
 var SL=[["Fine supplies for hotels that notice the details","Guest amenities, linen, curtains, restaurant supplies and branded gifts from Nairobi. Choose what you need and we send you our price."],["Linen and towels guests remember","Towels, bed linen, duvets and pillows for hotel rooms, ready to order by the dozen."],["Everything for a well-laid table","Table cloths, napkins, sugar sachets and curtains for restaurants and dining rooms."],["Your name on every gift","Pens, mugs, caps, umbrellas, shirts and more, printed with your logo."]],si=0,st=null,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 $("#dashes").innerHTML=SL.map(function(s,k){return '<button aria-label="Message '+(k+1)+'" data-k="'+k+'"></button>'}).join("");
 function slide(k){si=k;var b=$("#sl");b.classList.add("out");setTimeout(function(){$("#hh").textContent=SL[k][0];$("#hp").textContent=SL[k][1];b.classList.remove("out")},calm?0:280);all("#dashes button").forEach(function(d,j){d.className=j===k?"on":""})}
 function tick(){clearInterval(st);if(!calm)st=setInterval(function(){slide((si+1)%SL.length)},6500)}
 $("#dashes").onclick=function(e){var b=e.target.closest("button");if(b){slide(+b.dataset.k);tick()}};
 all("#dashes button")[0].className="on";tick();
-var SP=[["home","home"],["categories","shop"],["shop","shop"],["branding","branding"],["about","about"],["how","about"],["contact","contact"]],raf=0;
+var SP=[["home","home"],["categories","shop"],["shop","shop"],["branding","branding"],["about","about"],["how","about"],["reviews","about"],["contact","contact"]],raf=0;
 function spy(){raf=0;var cur="home";SP.forEach(function(s){var e=document.getElementById(s[0]);if(e&&e.getBoundingClientRect().top<140)cur=s[1]});all("#nav [data-s]").forEach(function(a){a.classList.toggle("on",a.dataset.s===cur)})}
 addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(spy)},{passive:true});spy();
 $("#yr").textContent=new Date().getFullYear();
+(function(){var CF=window.SUNJAH_CONFIG||{},sec=$("#reviews"),has=!!(CF.url&&CF.key);
+if(CF.reviewUrl){$("#grev").href=CF.reviewUrl;$("#grev").hidden=false}
+if(!has){if(CF.reviewUrl){sec.hidden=false;$("#rf").hidden=true;$("#rvs").innerHTML='<p><a class="btn sun" href="'+CF.reviewUrl+'" target="_blank" rel="noopener">Review us on Google</a></p>'}return}
+sec.hidden=false;var U=CF.url.replace(/\/$/,""),H={apikey:CF.key,Authorization:"Bearer "+CF.key};
+function E(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function stars(n){return "\u2605\u2605\u2605\u2605\u2605".slice(0,n)+"\u2606\u2606\u2606\u2606\u2606".slice(0,5-n)}
+function load(){fetch(U+"/rest/v1/reviews?select=name,rating,comment,created_at&approved=eq.true&order=created_at.desc&limit=50",{headers:H}).then(function(r){return r.json()}).then(function(rows){
+if(!rows.length){$("#rsum").textContent="Be the first to review us.";$("#rvs").innerHTML="";return}
+var avg=rows.reduce(function(a,r){return a+r.rating},0)/rows.length;
+$("#rsum").innerHTML='<span class="big">'+avg.toFixed(1)+'</span><span class="star" aria-hidden="true">'+stars(Math.round(avg))+'</span><span>out of 5, from '+rows.length+(rows.length>1?" customer reviews":" customer review")+'</span>';
+$("#rvs").innerHTML=rows.slice(0,6).map(function(r){return '<article class="rv"><span class="star" aria-label="'+r.rating+' out of 5">'+stars(r.rating)+'</span><p>'+E(r.comment)+'</p><b>'+E(r.name)+'</b> <small>'+new Date(r.created_at).toLocaleDateString("en-GB",{month:"short",year:"numeric"})+'</small></article>'}).join("")}).catch(function(){sec.hidden=true})}
+load();
+$("#rf").onsubmit=function(e){e.preventDefault();var f=this.elements,m=$("#rmsg"),b=this.querySelector("button");
+if(f.website.value){m.textContent="Thank you. We will check your review and show it soon.";this.reset();return}
+b.disabled=true;m.textContent="Sending...";
+fetch(U+"/rest/v1/reviews",{method:"POST",headers:{apikey:CF.key,Authorization:"Bearer "+CF.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name:f.n.value.trim(),rating:+f.r.value,comment:f.c.value.trim()})})
+.then(function(r){if(!r.ok)throw 0;m.textContent="Thank you. We will check your review and show it soon.";$("#rf").reset()}).catch(function(){m.textContent="Your review did not send. Please check your internet and try again."}).then(function(){b.disabled=false})}})();
 chips();grid();items();
 })();
 </script>
