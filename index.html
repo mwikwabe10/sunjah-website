@@ -379,14 +379,46 @@ header{box-shadow:0 6px 24px rgba(13,32,51,.07)}
 .card{border-radius:18px;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(13,32,51,.16)}
 .body .ask{min-height:36px;font-size:13.5px;margin-top:0}.body .btn[data-add]{font-size:13.5px}.cat i svg{background:rgba(13,32,51,.35)}
+
+.acts .wa::before{display:none!important}
+#openCart{margin-right:0!important}
+.acts{gap:12px}
+.acts .btn{min-height:40px;padding:8px 20px;font-size:14px}
+.acts .wa{padding-left:18px}
+.adm{background:linear-gradient(90deg,#0a1a2a,#12304a);color:#aebdca;font-size:12.5px}
+.adm .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:30px}
+.adm a{display:inline-flex;align-items:center;gap:7px;color:#f6d27a;text-decoration:none;font-weight:600;padding:3px 6px 3px 12px;margin:3px 0;border-radius:99px;border:1px solid rgba(246,210,122,.4);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s,border-color .2s}
+.adm a i{font-style:normal;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f6d27a;color:#12304a;font-size:13px;line-height:1;transition:transform .2s}
+.adm a:hover{border-color:#f6d27a;background:rgba(246,210,122,.2)}.adm a:hover i{transform:translateX(3px)}
+.adm a:focus-visible{outline:2px solid #f6d27a;outline-offset:2px}
+@media(max-width:600px){.adm span{display:none}.adm .wrap{justify-content:flex-end}}
+
+/* glass mobile menu */
+@media(max-width:1230px){
+nav{left:12px;right:12px;top:calc(100% + 8px);border:1px solid rgba(255,255,255,.28);border-radius:22px;padding:12px;gap:6px;background:linear-gradient(160deg,rgba(24,56,86,.985),rgba(10,26,42,.99));-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 26px 50px rgba(8,20,34,.5),inset 0 1px 0 rgba(255,255,255,.35);max-height:calc(100vh - 110px);overflow:auto}
+nav.on{animation:navin .25s ease-out}
+@keyframes navin{from{opacity:0;transform:translateY(-10px) scale(.98)}}
+nav a,nav a.nx{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:15px;border:1px solid transparent;color:#fff;font-size:16.5px;font-weight:500;background:transparent}
+nav a::before{content:"";width:22px;height:22px;flex:none;background:#f6d27a;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+nav a:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18)}
+nav a.on{background:linear-gradient(180deg,#ffdc8a,#ee9f14);color:#2a1a00;font-weight:700;border-color:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 6px 14px rgba(0,0,0,.3)}
+nav a.on::before{background:#2a1a00}
+nav [data-s=home]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%22M3%2011l9-8%209%208v9a1%201%200%200%201-1%201h-5v-6H9v6H4a1%201%200%200%201-1-1z%22/%3E%3C/svg%3E")}nav [data-s=about]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%229%22/%3E%3Cpath%20d=%22M12%208v.01M11%2012h1v5h1%22/%3E%3C/svg%3E")}nav [data-s=shop]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%22M5%208h14l-1%2012H6zM9%208V6a3%203%200%200%201%206%200v2%22/%3E%3C/svg%3E")}nav [data-s=branding]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%22M12%203l2.7%205.6%206.1.9-4.4%204.3%201%206.1L12%2017l-5.4%202.9%201-6.1L3.2%209.5l6.1-.9z%22/%3E%3C/svg%3E")}nav [data-s=contact]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%22M3%206h18v12H3zM3%207l9%207%209-7%22/%3E%3C/svg%3E")}
+nav .nx{margin-top:4px}
+nav a.nx[data-wa]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Cpath%20d=%22M20%2012a8%208%200%200%201-11.7%207L4%2020l1.1-4A8%208%200%201%201%2020%2012z%22/%3E%3C/svg%3E");background:linear-gradient(180deg,rgba(42,167,100,.95),rgba(19,104,59,.95));border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.45);font-weight:600}
+nav a.nx[data-wa]::before{background:#fff}
+nav a.nx[href="admin.html"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27black%27%20stroke-width=%271.8%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Crect%20x=%225%22%20y=%2211%22%20width=%2214%22%20height=%229%22%20rx=%222%22/%3E%3Cpath%20d=%22M8%2011V8a4%204%200%200%201%208%200v3%22/%3E%3C/svg%3E");border-color:rgba(246,210,122,.45);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));color:#f6d27a;font-weight:600}
+}
+@media(min-width:1231px){nav a.on{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,236,190,.75));color:#122a40;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(242,169,29,.55),0 6px 14px rgba(242,169,29,.25)}nav a:hover{background:rgba(242,169,29,.12)}}
 </style>
 </head>
 <body>
+<div class="adm"><div class="wrap"><span>Nairobi, Kenya &middot; Hotel and restaurant supplies</span><a href="admin.html" aria-label="Sign in (shop owner)"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sign in<i aria-hidden="true">&rarr;</i></a></div></div>
 <header><div class="wrap bar">
 <a class="brand" href="#home"><img data-img="logo" alt=""><span>Sunjah Global Supplies<small>Above the Rest</small></span></a>
 <nav id="nav" aria-label="Main"><a href="#home" data-s="home">Home</a><a href="#about" data-s="about">About</a><a href="#shop" data-s="shop">Products</a><a href="#branding" data-s="branding">Branding</a><a href="#contact" data-s="contact">Contact</a>
-<a class="nx" data-wa="Hello Sunjah Global Supplies, I have an inquiry.">WhatsApp us</a><a class="nx" href="admin.html">Sign in</a></nav>
-<div class="acts"><button class="btn sun" id="openCart" data-cart>My order <span class="count">0</span></button><a class="btn wa" data-wa="Hello Sunjah Global Supplies, I have an inquiry."><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.7 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg>WhatsApp</a><a class="btn" href="admin.html">Sign in</a></div>
+<a class="nx" data-wa="Hello Sunjah Global Supplies, I have an inquiry.">WhatsApp us</a></nav>
+<div class="acts"><button class="btn sun" id="openCart" data-cart>My order <span class="count">0</span></button><a class="btn wa" data-wa="Hello Sunjah Global Supplies, I have an inquiry."><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.7 7L4 20l1.1-4A8 8 0 1 1 20 12z"/></svg>WhatsApp</a></div>
 <button class="btn line menu" id="menu" aria-expanded="false">Menu</button>
 </div></header>
 <main id="home">
